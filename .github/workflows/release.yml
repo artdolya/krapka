@@ -1,55 +1,55 @@
-name: Release to Nuget
+name: Release to NuGet
 on:
   release:
     types: [published]
 
 jobs:
   build-dotnet:
-    runs-on: ubuntu-latest
     name: Publish
-    env: 
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: src/Net
     steps:
-      - name: Publish Data Abstractions
-        uses: artdolya/actions/dotnet@master
+      - uses: actions/checkout@v7
         with:
-          work-dir: ./src/Net/Data/KrapkaNet.Data.Abstractions
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
           dotnet-version: 9.x
 
-      - name: Publish EntityFramework Abstractions
-        uses: artdolya/actions/dotnet@master
-        with:
-          work-dir: ./src/Net/EntityFramework/KrapkaNet.EntityFramework.Abstractions
-          dotnet-version: 9.x
+      - name: Pack release packages
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PackageReleaseNotes: ${{ github.event.release.body }}
+        run: |
+          projects=(
+            Data/KrapkaNet.Data.Abstractions
+            EntityFramework/KrapkaNet.EntityFramework.Abstractions
+            Extensions/KrapkaNet.Extensions.Hosting.Postgres
+            Extensions/KrapkaNet.Extensions.Logging
+            Repositories/KrapkaNet.Repositories.Abstractions
+            Repositories/KrapkaNet.Repositories.EntityFramework
+          )
+          for project in "${projects[@]}"; do
+            dotnet pack "$project" --configuration Release --output "$RUNNER_TEMP/packages" \
+              -p:Version="$RELEASE_TAG" -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg \
+              -p:ContinuousIntegrationBuild=true -p:EmbedUntrackedSources=true -p:PublishRepositoryUrl=true
+          done
 
-      - name: Publish Extensions Hosting Postgres
-        uses: artdolya/actions/dotnet@master
+      - name: Sign in to NuGet
+        uses: NuGet/login@v1
+        id: login
         with:
-          work-dir: ./src/Net/Extensions/KrapkaNet.Extensions.Hosting.Postgres
-          dotnet-version: 9.x
+          user: artdolya
 
-      - name: Publish Extensions Logging
-        uses: artdolya/actions/dotnet@master
-        with:
-          work-dir: ./src/Net/Extensions/KrapkaNet.Extensions.Logging
-          dotnet-version: 9.x
-
-      - name: Publish Reposotories Abstractions
-        uses: artdolya/actions/dotnet@master
-        with:
-          work-dir: ./src/Net/Repositories/KrapkaNet.Repositories.Abstractions
-          dotnet-version: 9.x
-
-      - name: Publish Reposotories EntityFramework
-        uses: artdolya/actions/dotnet@master
-        
-        with:
-          work-dir: ./src/Net/Repositories/KrapkaNet.Repositories.EntityFramework
-          dotnet-version: 9.x
-
-      # - name: Publish Web Infrastructure
-      #   uses: artdolya/actions/dotnet@master
-      #   with:
-      #     work-dir: ./src/Net/Web/KrapkaNet.Web.Infrastructure
-      #     dotnet-version: 8.x
-      #     nuget-api-key: ${{ secrets.NUGET_API_KEY }}
+      - name: Push packages to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "$RUNNER_TEMP/packages/*.nupkg" \
+            --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
