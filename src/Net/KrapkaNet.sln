@@ -46,6 +46,28 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{02EA
 		..\..\.github\workflows\release.yml = ..\..\.github\workflows\release.yml
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Handling", "Handling", "{B337ED2D-F686-ED46-AFF3-8C5FF874F23E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Handling.Abstractions", "Handling\KrapkaNet.Handling.Abstractions\KrapkaNet.Handling.Abstractions.csproj", "{3BA77567-B84A-4C1B-9438-0E0499E12501}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Handling.Requests.Abstractions", "Handling\KrapkaNet.Handling.Requests.Abstractions\KrapkaNet.Handling.Requests.Abstractions.csproj", "{0A65FEF6-F49B-4F7C-8CD1-51945FFDF777}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Handling.Requests.AspNetCore", "Handling\KrapkaNet.Handling.Requests.AspNetCore\KrapkaNet.Handling.Requests.AspNetCore.csproj", "{5F64F04F-4976-43E1-885C-DE6BF3905FA7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Handling.Requests.AspNetCore.Tests", "Handling\KrapkaNet.Handling.Requests.AspNetCore.Tests\KrapkaNet.Handling.Requests.AspNetCore.Tests.csproj", "{7BAAB7C6-0775-4B24-A618-A48DE8D2D8BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Handling.Commands", "Handling\KrapkaNet.Handling.Commands\KrapkaNet.Handling.Commands.csproj", "{A9C671F1-1E60-4208-8E80-5D562A4CC8DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Handling.Commands.Tests", "Handling\KrapkaNet.Handling.Commands.Tests\KrapkaNet.Handling.Commands.Tests.csproj", "{9FAE9104-E6EE-467E-BD1B-5538AA4EE6C8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Messaging", "Messaging", "{AA81E3CF-C1BB-70B4-13CB-5131BB298347}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Messaging.Abstractions", "Messaging\KrapkaNet.Messaging.Abstractions\KrapkaNet.Messaging.Abstractions.csproj", "{EC9B69C2-A39A-4690-A895-BAEA58DC9F9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Messaging.Abstractions.Tests", "Messaging\KrapkaNet.Messaging.Abstractions.Tests\KrapkaNet.Messaging.Abstractions.Tests.csproj", "{9CD9E01B-6384-4E03-A34A-7939F87C3A51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KrapkaNet.Messaging.RabbitMq", "Messaging\KrapkaNet.Messaging.RabbitMq\KrapkaNet.Messaging.RabbitMq.csproj", "{C4B2A0ED-7204-407B-AFA8-AC951423F0DD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -88,6 +110,42 @@ Global
 		{E91CD786-2F67-4D01-B9B2-AF0A721B6F75}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E91CD786-2F67-4D01-B9B2-AF0A721B6F75}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E91CD786-2F67-4D01-B9B2-AF0A721B6F75}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3BA77567-B84A-4C1B-9438-0E0499E12501}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BA77567-B84A-4C1B-9438-0E0499E12501}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BA77567-B84A-4C1B-9438-0E0499E12501}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BA77567-B84A-4C1B-9438-0E0499E12501}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A65FEF6-F49B-4F7C-8CD1-51945FFDF777}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A65FEF6-F49B-4F7C-8CD1-51945FFDF777}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A65FEF6-F49B-4F7C-8CD1-51945FFDF777}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A65FEF6-F49B-4F7C-8CD1-51945FFDF777}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F64F04F-4976-43E1-885C-DE6BF3905FA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F64F04F-4976-43E1-885C-DE6BF3905FA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F64F04F-4976-43E1-885C-DE6BF3905FA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F64F04F-4976-43E1-885C-DE6BF3905FA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7BAAB7C6-0775-4B24-A618-A48DE8D2D8BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BAAB7C6-0775-4B24-A618-A48DE8D2D8BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BAAB7C6-0775-4B24-A618-A48DE8D2D8BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BAAB7C6-0775-4B24-A618-A48DE8D2D8BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A9C671F1-1E60-4208-8E80-5D562A4CC8DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9C671F1-1E60-4208-8E80-5D562A4CC8DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9C671F1-1E60-4208-8E80-5D562A4CC8DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9C671F1-1E60-4208-8E80-5D562A4CC8DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9FAE9104-E6EE-467E-BD1B-5538AA4EE6C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FAE9104-E6EE-467E-BD1B-5538AA4EE6C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FAE9104-E6EE-467E-BD1B-5538AA4EE6C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FAE9104-E6EE-467E-BD1B-5538AA4EE6C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC9B69C2-A39A-4690-A895-BAEA58DC9F9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC9B69C2-A39A-4690-A895-BAEA58DC9F9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC9B69C2-A39A-4690-A895-BAEA58DC9F9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC9B69C2-A39A-4690-A895-BAEA58DC9F9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CD9E01B-6384-4E03-A34A-7939F87C3A51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CD9E01B-6384-4E03-A34A-7939F87C3A51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CD9E01B-6384-4E03-A34A-7939F87C3A51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CD9E01B-6384-4E03-A34A-7939F87C3A51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4B2A0ED-7204-407B-AFA8-AC951423F0DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4B2A0ED-7204-407B-AFA8-AC951423F0DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4B2A0ED-7204-407B-AFA8-AC951423F0DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4B2A0ED-7204-407B-AFA8-AC951423F0DD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -102,6 +160,15 @@ Global
 		{5BB96CCC-2C1A-4609-AF91-6DC6C2F65D4B} = {EED50592-D3BF-4A84-BF4B-862BAAD21E91}
 		{21543716-795E-492D-B4A2-DD51A3513378} = {2735C9BD-EB4C-41D6-91B6-4A4C3B67A43F}
 		{E91CD786-2F67-4D01-B9B2-AF0A721B6F75} = {2735C9BD-EB4C-41D6-91B6-4A4C3B67A43F}
+		{3BA77567-B84A-4C1B-9438-0E0499E12501} = {B337ED2D-F686-ED46-AFF3-8C5FF874F23E}
+		{0A65FEF6-F49B-4F7C-8CD1-51945FFDF777} = {B337ED2D-F686-ED46-AFF3-8C5FF874F23E}
+		{5F64F04F-4976-43E1-885C-DE6BF3905FA7} = {B337ED2D-F686-ED46-AFF3-8C5FF874F23E}
+		{7BAAB7C6-0775-4B24-A618-A48DE8D2D8BD} = {B337ED2D-F686-ED46-AFF3-8C5FF874F23E}
+		{A9C671F1-1E60-4208-8E80-5D562A4CC8DA} = {B337ED2D-F686-ED46-AFF3-8C5FF874F23E}
+		{9FAE9104-E6EE-467E-BD1B-5538AA4EE6C8} = {B337ED2D-F686-ED46-AFF3-8C5FF874F23E}
+		{EC9B69C2-A39A-4690-A895-BAEA58DC9F9B} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
+		{9CD9E01B-6384-4E03-A34A-7939F87C3A51} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
+		{C4B2A0ED-7204-407B-AFA8-AC951423F0DD} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5C85D765-8E52-40A0-8469-E36239523943}

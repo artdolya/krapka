@@ -6,6 +6,7 @@ on:
 jobs:
   build-dotnet:
     name: Publish
+    if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -35,6 +36,8 @@ jobs:
             Repositories/KrapkaNet.Repositories.Abstractions
             Repositories/KrapkaNet.Repositories.EntityFramework
           )
+          mapfile -t preview_projects < ../../.github/prerelease-projects.txt
+          projects+=("${preview_projects[@]}")
           for project in "${projects[@]}"; do
             dotnet pack "$project" --configuration Release --output "$RUNNER_TEMP/packages" \
               -p:Version="$RELEASE_TAG" -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg \

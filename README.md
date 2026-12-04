@@ -1,2 +1,21 @@
 # krapka
 Developer Tools
+
+## Handling and messaging
+
+| Package | Responsibility |
+| --- | --- |
+| [KrapkaNet.Handling.Abstractions](src/Net/Handling/KrapkaNet.Handling.Abstractions/README.md) | Typed handlers and their execution context. |
+| [KrapkaNet.Handling.Commands](src/Net/Handling/KrapkaNet.Handling.Commands/README.md) | Dispatch commands and handle acceptance and execution. |
+| [KrapkaNet.Handling.Requests.Abstractions](src/Net/Handling/KrapkaNet.Handling.Requests.Abstractions/README.md) | Declare request handlers, HTTP verbs, route aliases and resource IDs. |
+| [KrapkaNet.Handling.Requests.AspNetCore](src/Net/Handling/KrapkaNet.Handling.Requests.AspNetCore/README.md) | Discover handlers and bind HTTP requests to Minimal API endpoints. |
+| [KrapkaNet.Messaging.Abstractions](src/Net/Messaging/KrapkaNet.Messaging.Abstractions/README.md) | Contracts for bus clients, workers, publishers and message routing. |
+| [KrapkaNet.Messaging.RabbitMq](src/Net/Messaging/KrapkaNet.Messaging.RabbitMq/README.md) | Manage RabbitMQ connections, confirmed publishing and consumer acknowledgements. |
+
+Declare GET and POST independently. Add `IByIdRequest` when the request identifies a resource in the URL. The ASP.NET Core mapper combines the route ID with the JSON body for an item POST. [Request handler examples](src/Net/Handling/KrapkaNet.Handling.Requests.AspNetCore/README.md)
+
+## Preview packages
+
+The Build workflow tests each pull request from this repository, tags its validated commit, and uploads a `packages-<tag>` artifact. To publish that version, attach the artifact's NuGet packages and symbols to a GitHub prerelease on the same tag. Stable releases use the NuGet.org publication workflow.
+
+Consumers can download the `.nupkg` assets from a prerelease and add the download directory as a NuGet package source.
