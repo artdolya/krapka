@@ -2,11 +2,23 @@ name: Release to NuGet
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      prerelease_tag:
+        description: Existing GitHub prerelease to publish to NuGet.org
+        required: true
+        type: string
+
+env:
+  RELEASE_TAG: ${{ inputs.prerelease_tag || github.event.release.tag_name }}
+
+concurrency:
+  group: nuget-release-${{ inputs.prerelease_tag || github.event.release.tag_name }}
+  cancel-in-progress: false
 
 jobs:
   build-dotnet:
     name: Publish
-    if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/setup-dotnet@v6.1.0
@@ -24,8 +37,8 @@ jobs:
           dotnet-version: 9.x
 
       - name: Pack release packages
+        if: github.event_name == 'release' && !github.event.release.prerelease
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
           PackageReleaseNotes: ${{ github.event.release.body }}
         run: |
           projects=(
@@ -43,6 +56,13 @@ jobs:
               -p:Version="$RELEASE_TAG" -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg \
               -p:ContinuousIntegrationBuild=true -p:EmbedUntrackedSources=true -p:PublishRepositoryUrl=true
           done
+
+      - name: Fetch the packages from the published GitHub prerelease
+        if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/download-prerelease.py "$RELEASE_TAG" "$RUNNER_TEMP/packages"
 
       - name: Sign in to NuGet
         uses: NuGet/login@v1

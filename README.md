@@ -16,6 +16,6 @@ Declare GET and POST independently. Add `IByIdRequest` when the request identifi
 
 ## Preview packages
 
-The Build workflow tests each pull request from this repository, tags its validated commit, and uploads a `packages-<tag>` artifact. To publish that version, attach the artifact's NuGet packages and symbols to a GitHub prerelease on the same tag. Stable releases use the NuGet.org publication workflow.
+The Build workflow tests each pull request from this repository, tags its validated commit, and uploads a `packages-<tag>` artifact. Attach its NuGet packages and symbols to a draft GitHub prerelease on the same tag. Publishing the draft triggers **Release to NuGet**, which verifies the attached packages and pushes them to NuGet.org using trusted publishing.
 
-Consumers can download the `.nupkg` assets from a prerelease and add the download directory as a NuGet package source.
+To publish an existing GitHub prerelease or retry an interrupted upload, run **Release to NuGet** and enter its tag. The workflow reuses the attached files. Consumers can select **Include prerelease** in NuGet Package Manager or specify the exact version in a package reference.
