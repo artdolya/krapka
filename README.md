@@ -1,16 +1,18 @@
 # krapka
 Developer Tools
 
-## Handling and messaging
+## Prerelease libraries
 
 | Package | Responsibility |
 | --- | --- |
+| [KrapkaNet.EntityFramework.Migrations](src/Net/EntityFramework/KrapkaNet.EntityFramework.Migrations/README.md) | Apply migrations and check schema readiness for a registered EF Core context. |
 | [KrapkaNet.Handling.Abstractions](src/Net/Handling/KrapkaNet.Handling.Abstractions/README.md) | Typed handlers and their execution context. |
 | [KrapkaNet.Handling.Commands](src/Net/Handling/KrapkaNet.Handling.Commands/README.md) | Dispatch commands and handle acceptance and execution. |
 | [KrapkaNet.Handling.Requests.Abstractions](src/Net/Handling/KrapkaNet.Handling.Requests.Abstractions/README.md) | Declare request handlers, HTTP verbs, route aliases and resource IDs. |
 | [KrapkaNet.Handling.Requests.AspNetCore](src/Net/Handling/KrapkaNet.Handling.Requests.AspNetCore/README.md) | Discover handlers and bind HTTP requests to Minimal API endpoints. |
 | [KrapkaNet.Messaging.Abstractions](src/Net/Messaging/KrapkaNet.Messaging.Abstractions/README.md) | Contracts for bus clients, workers, publishers and message routing. |
 | [KrapkaNet.Messaging.RabbitMq](src/Net/Messaging/KrapkaNet.Messaging.RabbitMq/README.md) | Manage RabbitMQ connections, confirmed publishing and consumer acknowledgements. |
+| [KrapkaNet.Workers.Hosting](src/Net/Workers/KrapkaNet.Workers.Hosting/README.md) | Run background workers with readiness checks and a dependency injection scope for each delivery. |
 
 Declare GET and POST independently. Add `IByIdRequest` when the request identifies a resource in the URL. The ASP.NET Core mapper combines the route ID with the JSON body for an item POST. [Request handler examples](src/Net/Handling/KrapkaNet.Handling.Requests.AspNetCore/README.md)
 
