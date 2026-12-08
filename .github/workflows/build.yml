@@ -35,4 +35,35 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: artdolya/actions/.github/workflows/tag-pr.yml@1.1-PR001-02
+    uses: artdolya/actions/.github/workflows/tag-pr.yml@1.1
+
+  preview-packages:
+    name: Pack validated preview
+    needs: tag
+    if: needs.tag.outputs.tag != ''
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 9.x
+      - name: Pack projects at the PR version
+        working-directory: src/Net
+        run: |
+          while IFS= read -r project; do
+            dotnet pack "$project" -c Release -o "$RUNNER_TEMP/packages" \
+              -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true \
+              -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg -p:PublishRepositoryUrl=true
+            test -s "$RUNNER_TEMP/packages/${project##*/}.$VERSION.nupkg"
+            test -s "$RUNNER_TEMP/packages/${project##*/}.$VERSION.snupkg"
+          done < ../../.github/prerelease-projects.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-${{ env.VERSION }}
+          path: ${{ runner.temp }}/packages/
+          if-no-files-found: error

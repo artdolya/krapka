@@ -1,12 +1,23 @@
 # krapka
 Developer Tools
 
-## .NET prereleases
+## Prerelease libraries
 
-The build and versioning workflows pin `artdolya/actions` to `1.1-PR001-02` for branch testing. The Actions repository cleans up PR tags on merge. Update these pins to the corresponding stable Actions tag when it becomes available.
+| Package | Responsibility |
+| --- | --- |
+| [KrapkaNet.EntityFramework.Migrations](src/Net/EntityFramework/KrapkaNet.EntityFramework.Migrations/README.md) | Apply migrations and check schema readiness for a registered EF Core context. |
+| [KrapkaNet.Handling.Abstractions](src/Net/Handling/KrapkaNet.Handling.Abstractions/README.md) | Typed handlers and their execution context. |
+| [KrapkaNet.Handling.Commands](src/Net/Handling/KrapkaNet.Handling.Commands/README.md) | Dispatch commands and handle acceptance and execution. |
+| [KrapkaNet.Handling.Requests.Abstractions](src/Net/Handling/KrapkaNet.Handling.Requests.Abstractions/README.md) | Declare request handlers, HTTP verbs, route aliases and resource IDs. |
+| [KrapkaNet.Handling.Requests.AspNetCore](src/Net/Handling/KrapkaNet.Handling.Requests.AspNetCore/README.md) | Discover handlers and bind HTTP requests to Minimal API endpoints. |
+| [KrapkaNet.Messaging.Abstractions](src/Net/Messaging/KrapkaNet.Messaging.Abstractions/README.md) | Contracts for bus clients, workers, publishers and message routing. |
+| [KrapkaNet.Messaging.RabbitMq](src/Net/Messaging/KrapkaNet.Messaging.RabbitMq/README.md) | Manage RabbitMQ connections, confirmed publishing and consumer acknowledgements. |
+| [KrapkaNet.Workers.Hosting](src/Net/Workers/KrapkaNet.Workers.Hosting/README.md) | Run background workers with readiness checks and a dependency injection scope for each delivery. |
 
-Open a pull request from a branch in this repository to `master`. After its head passes the build and tests, the PR tagging workflow tags that commit. For example, `0.0.40-PR007-12` identifies PR 7, build run 12, based on the stable version `0.0.40`. A rerun for the same head reuses its tag.
+Declare GET and POST independently. Add `IByIdRequest` when the request identifies a resource in the URL. The ASP.NET Core mapper combines the route ID with the JSON body for an item POST. [Request handler examples](src/Net/Handling/KrapkaNet.Handling.Requests.AspNetCore/README.md)
 
-To publish that build, open **Actions → Release Krapka → Run workflow**. Select `master` and enter the existing PR tag under `pr_tag`. The workflow packs the tagged source and attaches the NuGet packages and symbols to a GitHub prerelease. The `.nupkg` assets can be downloaded into a local NuGet source for testing. [Release workflow](.github/workflows/release.yml)
+## Preview packages
 
-Stable versions keep their existing release flow. Publishing a full GitHub release for a numeric tag on `master` triggers the NuGet.org publication.
+The Build workflow tests each pull request from this repository, tags its validated commit, and uploads a `packages-<tag>` artifact. Attach its NuGet packages and symbols to a draft GitHub prerelease on the same tag, or run **Prepare GitHub prerelease** from the default branch with the validated PR tag to build and attach its packages automatically. Publishing the draft triggers **Release to NuGet**, which verifies the attached packages and pushes them to NuGet.org using trusted publishing.
+
+To publish an existing GitHub prerelease or retry an interrupted upload, run **Release to NuGet** and enter its tag. The workflow reuses the attached files. Consumers can select **Include prerelease** in NuGet Package Manager or specify the exact version in a package reference.

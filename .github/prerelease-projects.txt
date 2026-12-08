@@ -1,0 +1,8 @@
+EntityFramework/KrapkaNet.EntityFramework.Migrations
+Handling/KrapkaNet.Handling.Abstractions
+Handling/KrapkaNet.Handling.Commands
+Handling/KrapkaNet.Handling.Requests.Abstractions
+Handling/KrapkaNet.Handling.Requests.AspNetCore
+Messaging/KrapkaNet.Messaging.Abstractions
+Messaging/KrapkaNet.Messaging.RabbitMq
+Workers/KrapkaNet.Workers.Hosting
