@@ -35,7 +35,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: artdolya/actions/.github/workflows/tag-pr.yml@1.1-PR001-02
+    uses: artdolya/actions/.github/workflows/tag-pr.yml@1.1
 
   preview-packages:
     name: Pack validated preview
