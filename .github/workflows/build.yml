@@ -2,18 +2,37 @@ name: Build
 
 on:
   push:
-    branches:
-      - "*"
-      - "!master"
+    branches-ignore: [master]
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
 
 jobs:
   build:
     name: Build All
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/Net
     steps:
-      - name: Build KrapkaNet
-        uses: artdolya/actions/dotnet@master
+      - uses: actions/checkout@v7
         with:
-          work-dir: ./src/Net
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
           dotnet-version: 9.x
-          run-tests: true
+      - run: dotnet build KrapkaNet.sln --configuration Release
+      - run: dotnet test KrapkaNet.sln --configuration Release --no-build
+
+  tag:
+    name: Tag validated PR commit
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id
+    needs: build
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: artdolya/actions/.github/workflows/tag-pr.yml@1.1-PR001-02

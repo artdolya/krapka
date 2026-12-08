@@ -13,11 +13,11 @@ jobs:
       contents: write
     steps:
       - name: Build KrapkaNet
-        uses: artdolya/actions/dotnet@master
+        uses: artdolya/actions/dotnet@1.1-PR001-02
         with:
           work-dir: ./src/Net
           dotnet-version: 9.x
 
-      - uses: artdolya/actions/bump@master
+      - uses: artdolya/actions/bump@1.1-PR001-02
         with:
           checkout: false
