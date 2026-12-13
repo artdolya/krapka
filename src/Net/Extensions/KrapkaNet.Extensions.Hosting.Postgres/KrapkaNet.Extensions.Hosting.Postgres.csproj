@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>netstandard2.1;netcoreapp3.0;netcoreapp3.1;net5.0;net6.0;net7.0;net8.0;net9.0</TargetFrameworks>
+        <TargetFrameworks>netstandard2.1;net8.0;net9.0;net10.0</TargetFrameworks>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <PackageReadmeFile>Extensions.Hosting.Postgres.md</PackageReadmeFile>
         <Company>Krapka</Company>
@@ -13,11 +13,16 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="KrapkaNet.EntityFramework.Abstractions" />
+        <ProjectReference Include="..\..\EntityFramework\KrapkaNet.EntityFramework.Abstractions\KrapkaNet.EntityFramework.Abstractions.csproj" />
     </ItemGroup>
 
      <ItemGroup>
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    </ItemGroup>
+
+    <!-- This provider generation brings in an Npgsql release with a known vulnerability. Its patched release is named here. -->
+    <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
+        <PackageReference Include="Npgsql" />
     </ItemGroup>
 </Project>

@@ -10,6 +10,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../KrapkaNet.Handling.Requests.Abstractions/KrapkaNet.Handling.Requests.Abstractions.csproj" />
+    <ProjectReference Include="../KrapkaNet.Handling.Context/KrapkaNet.Handling.Context.csproj" />
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

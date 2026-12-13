@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: 9.x
+          dotnet-version: 11.x
       - run: dotnet build KrapkaNet.sln --configuration Release
       - run: dotnet test KrapkaNet.sln --configuration Release --no-build
 
@@ -53,7 +53,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: 9.x
+          dotnet-version: 11.x
       - name: Pack projects at the PR version
         working-directory: src/Net
         run: |

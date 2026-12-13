@@ -1,6 +1,7 @@
 using System;
+using KrapkaNet.Handling.Abstractions;
 
-namespace KrapkaNet.Handling.Abstractions;
+namespace KrapkaNet.Handling.Context;
 
 /// <summary>Carries a request identifier and its typed input into a handler.</summary>
 public class HandlerContext<TInput> : IHandlerContext<TInput>

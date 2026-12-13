@@ -1,10 +1,6 @@
 # KrapkaNet.Handling.Commands
 
-A .NET Standard 2.1 library for typed command processing. Its command interfaces inherit `Handle` from `IHandler<TContext, TResult>` in `KrapkaNet.Handling.Abstractions`. The request ID identifies the call, and `context.Input` holds the command.
-
-Use `ICommandHandler<TCommand, TReceipt>` when a caller needs an acceptance receipt. For example, a gateway and a worker can both implement `ICommandHandler<PrintJob, PrintReceipt>`. The gateway implementation submits the job and waits for the worker’s reply. The worker implementation records the job and returns its receipt. The application defines the transport, when acceptance is durable, and how printing proceeds after intake.
-
-For a command that produces its final result on the same delivery, implement `ICommandProcessor<TCommand, TResult>`.
+A .NET Standard 2.1 library that routes typed commands to their handlers. The handler contracts are in `KrapkaNet.Handling.Commands.Abstractions`. `CommandContext<TCommand, TState>` extends `HandlerContext<TInput>` from `KrapkaNet.Handling.Context`.
 
 To invoke both intake and execution through a command router, register an `ICommandHandler<TCommand, TState, TResult>`. Each route pairs a parser with a typed handler. The application supplies the request, command, state, and result types.
 

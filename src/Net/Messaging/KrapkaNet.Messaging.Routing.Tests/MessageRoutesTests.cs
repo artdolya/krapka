@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace KrapkaNet.Messaging.Abstractions.Tests;
+namespace KrapkaNet.Messaging.Routing.Tests;
 
 public class MessageRoutesTests
 {

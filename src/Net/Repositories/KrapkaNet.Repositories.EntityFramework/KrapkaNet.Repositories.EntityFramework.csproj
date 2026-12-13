@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net5.0;net6.0;net7.0;net8.0;net9.0</TargetFrameworks>
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PackageReadmeFile>Repositories.EntityFramework.md</PackageReadmeFile>
     <Company>Krapka</Company>
@@ -13,6 +13,6 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
-    <PackageReference Include="KrapkaNet.Repositories.Abstractions" />
+    <ProjectReference Include="..\KrapkaNet.Repositories.Abstractions\KrapkaNet.Repositories.Abstractions.csproj" />
   </ItemGroup>
 </Project>

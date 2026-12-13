@@ -1,0 +1,43 @@
+name: Clean up merged PR tags
+
+on:
+  pull_request:
+    branches: [master]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  cleanup:
+    name: Delete unreleased PR tags
+    if: github.event.pull_request.merged && github.event.pull_request.head.repo.id == github.event.repository.id
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pr-tags-${{ github.event.pull_request.number }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: artdolya/actions
+          ref: eff1a32da2316d982155007e462a2034147750f4 # 1.2
+          persist-credentials: false
+      - name: Delete this pull request's version tags that no release uses
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const {pullRequestTagPattern} = require('./version/stamp/tag-format')
+            const pattern = pullRequestTagPattern(context.payload.pull_request.number)
+            // Release to NuGet reads a prerelease through its tag, so a released tag stays.
+            const releases = await github.paginate(github.rest.repos.listReleases, {...context.repo, per_page: 100})
+            const released = new Set(releases.map(release => release.tag_name))
+            const tags = await github.paginate(github.rest.repos.listTags, {...context.repo, per_page: 100})
+            for (const {name} of tags.filter(tag => pattern.test(tag.name))) {
+              if (released.has(name)) {
+                core.info('Kept ' + name + ' for its release')
+                continue
+              }
+              await github.rest.git.deleteRef({...context.repo, ref: 'tags/' + name})
+              core.info('Deleted ' + name)
+            }
