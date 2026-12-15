@@ -1,6 +1,6 @@
 using System.Collections.Frozen;
 
-namespace KrapkaNet.Messaging.Abstractions;
+namespace KrapkaNet.Messaging.Routing;
 
 /// <summary>Maps case-sensitive routing keys to explicitly registered message types.</summary>
 public sealed class MessageRoutes

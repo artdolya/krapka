@@ -16,7 +16,7 @@ jobs:
         uses: artdolya/actions/dotnet@1.2
         with:
           work-dir: ./src/Net
-          dotnet-version: 9.x
+          dotnet-version: 11.x
 
       - uses: artdolya/actions/bump@1.2
         with:

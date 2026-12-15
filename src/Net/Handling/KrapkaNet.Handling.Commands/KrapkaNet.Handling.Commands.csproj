@@ -3,12 +3,13 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>10.0</LangVersion>
     <Nullable>enable</Nullable>
-    <Description>Process typed commands and return their results, or handle acceptance and execution on separate deliveries.</Description>
+    <Description>Route typed commands to their handlers and run acceptance and execution on separate deliveries.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../KrapkaNet.Handling.Abstractions/KrapkaNet.Handling.Abstractions.csproj" />
+    <ProjectReference Include="../KrapkaNet.Handling.Commands.Abstractions/KrapkaNet.Handling.Commands.Abstractions.csproj" />
+    <ProjectReference Include="../KrapkaNet.Handling.Context/KrapkaNet.Handling.Context.csproj" />
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

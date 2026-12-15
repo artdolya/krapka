@@ -1,7 +1,6 @@
 using KrapkaNet.Handling.Abstractions;
 using KrapkaNet.Handling.Requests.Abstractions;
 using KrapkaNet.Handling.Requests.Abstractions.Handlers;
-using KrapkaNet.Handling.Requests.Abstractions.Helpers;
 using KrapkaNet.Handling.Requests.Abstractions.Requests;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
